@@ -1,17 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-Generation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f29ac4;--deep:#d4579a;--leaf:#8fbf5a;--matcha:#cfe6a8;--aqua:#a9e2ee;--orchid:#dba6e6;
+--script:'Great Vibes','Snell Roundhand',cursive;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--serif);font-style:italic;color:#8a2f66;background:#fbe3ef}
+.screen{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;
+background:radial-gradient(circle at 10% 15%,#ffc4e0 0,transparent 45%),radial-gradient(circle at 95% 30%,var(--aqua) 0,transparent 48%),radial-gradient(circle at 15% 80%,var(--matcha) 0,transparent 50%),radial-gradient(circle at 90% 90%,#f4c3ee 0,transparent 40%),#fdeef4}
+.water{position:fixed;inset:-20%;pointer-events:none;opacity:.55;
+background:repeating-radial-gradient(ellipse at 30% 70%,transparent 0 20px,#fff 23px,transparent 28px 44px),repeating-radial-gradient(ellipse at 80% 25%,transparent 0 30px,#fff 32px,transparent 37px 58px);
+animation:ripple 12s ease-in-out infinite alternate}
+@keyframes ripple{to{transform:scale(1.08) translate(2%,-1%)}}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;
+padding:calc(18px + env(safe-area-inset-top)) 12px calc(22px + env(safe-area-inset-bottom))}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;position:relative;z-index:4}
+.tags span{background:var(--matcha);border:1px solid #fff;padding:2px 12px 3px;font-size:17px;box-shadow:2px 3px 0 #ffffff90;transform:rotate(-4deg)}
+.tags span:nth-child(even){background:#ffd1e6;transform:rotate(3deg)}
+h1{position:relative;z-index:4;font:400 18vw/1.35 var(--script);color:#fff;white-space:nowrap;padding:0 .12em;
+text-shadow:0 2px 2px var(--deep),0 0 14px var(--pink),0 6px 22px #b8468499}
+.collage{position:relative;width:100%;max-width:520px;flex:1;min-height:370px;margin:8px 0}
+.lotus{position:absolute;overflow:visible;filter:drop-shadow(0 6px 10px #c2558a55)}
+.big{width:88%;left:6%;top:18%}
+figure{position:absolute;display:none;border:5px solid #fff;box-shadow:0 10px 22px #9a3a7040;z-index:2}
+figure.ok{display:block}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+.p1{width:54%;height:52%;left:2%;top:2%;transform:rotate(-6deg)}
+.p2{width:43%;height:42%;right:2%;top:12%;transform:rotate(7deg)}
+.p3{width:40%;height:38%;left:8%;bottom:4%;transform:rotate(5deg)}
+.p4{width:52%;height:42%;right:3%;bottom:1%;transform:rotate(-4deg);z-index:3}
+.vine{position:absolute;width:150px;fill:none;stroke:var(--leaf);stroke-width:4;stroke-linecap:round;pointer-events:none;opacity:.85}
+.v1{left:-22px;top:9%}.v2{right:-22px;bottom:9%;transform:rotate(180deg)}
+.love{position:absolute;right:-4px;bottom:11%;font:normal 44vw/1 'Kaiti SC',STKaiti,KaiTi,serif;color:#9a8ff0;opacity:.3;pointer-events:none;transform:rotate(9deg)}
+.slogan{font-size:19px;margin:4px 0 12px;position:relative;z-index:4;text-shadow:0 0 8px #fff}
+button{position:relative;z-index:4;font:italic 600 26px var(--serif);color:#fff;padding:8px 58px 11px;border:3px solid #fff;border-radius:40px;cursor:pointer;
+background:linear-gradient(#ffc2de,#ee79b0 55%,#e0619f);box-shadow:0 6px 18px #d4579a80,inset 0 8px 10px #ffffff70}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #5e8f32;outline-offset:3px}
+#cover{z-index:2;transition:opacity 1s,visibility 1s}
+#cover.gone{opacity:0;visibility:hidden}
+#room{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;visibility:hidden}
+#room.on{visibility:visible}
+#room p{position:relative;font:400 14vw/1.3 var(--script);color:#fff;text-shadow:0 2px 3px var(--deep),0 0 18px var(--pink)}
+#room svg{position:relative;width:70%;max-width:340px}
+@media(min-width:600px){h1{font-size:120px}.love{font-size:260px}#room p{font-size:84px}}
+@media(prefers-reduced-motion:reduce){.water{animation:none}}
+</style>
+</head>
+<body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ee6fae"/><stop offset=".6" stop-color="#ffc1dd"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
+<path id="petal" d="M100 130C68 100 70 58 100 18C130 58 132 100 100 130Z"/>
+</defs>
+<symbol id="flower" viewBox="0 0 200 170" overflow="visible">
+<ellipse cx="55" cy="142" rx="62" ry="20" fill="#9cc765"/><ellipse cx="150" cy="146" rx="55" ry="18" fill="#b5d883"/>
+<g fill="url(#g)" stroke="#fff" stroke-width="1.5">
+<use href="#petal" transform="rotate(-76 100 130)"/><use href="#petal" transform="rotate(76 100 130)"/>
+<use href="#petal" transform="rotate(-50 100 130)"/><use href="#petal" transform="rotate(50 100 130)"/>
+<use href="#petal" transform="rotate(-25 100 130)"/><use href="#petal" transform="rotate(25 100 130)"/>
+<use href="#petal"/>
+<use href="#petal" transform="translate(45 65) scale(.55 .55)"/>
+</g>
+</symbol>
+</svg>
 
-welcome to my room
+<section class="screen" id="room" aria-live="polite">
+  <div class="water"></div>
+  <p>welcome to my room</p>
+  <svg viewBox="0 0 200 170"><use href="#flower"/></svg>
+</section>
 
+<section class="screen" id="cover">
+  <div class="water"></div>
+  <main>
+    <svg class="vine v1" viewBox="0 0 150 220" aria-hidden="true"><path d="M5 215C10 140 30 80 90 60c40-12 55 35 22 42-25 4-30-27-7-27M28 135C60 125 75 150 60 165c-14 12-30-6-15-15M45 92C35 50 55 20 85 18"/></svg>
+    <div class="love" aria-hidden="true">爱</div>
 
+    <div class="tags"><span>lotus</span><span>orchid</span><span>zen</span></div>
+    <h1 id="title">K-Generation</h1>
+    <div class="tags"><span>relax</span><span>soft &amp; strong</span></div>
 
-爱
-lotus
-orchid
-zen
-K-Generation
-relax
-soft & strong
+    <div class="collage">
+      <svg class="lotus big" viewBox="0 0 200 170" aria-hidden="true"><use href="#flower"/></svg>
+      <figure class="p1"><img src="images/lotus.jpg" alt="lotus" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.remove()"></figure>
+      <figure class="p2"><img src="images/orchid.jpg" alt="orchid" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.remove()"></figure>
+      <figure class="p3"><img src="images/zen.jpg" alt="zen" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.remove()"></figure>
+      <figure class="p4"><img src="images/water.jpg" alt="water" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.remove()"></figure>
+    </div>
 
+    <svg class="vine v2" viewBox="0 0 150 220" aria-hidden="true"><path d="M5 215C10 140 30 80 90 60c40-12 55 35 22 42-25 4-30-27-7-27M28 135C60 125 75 150 60 165c-14 12-30-6-15-15"/></svg>
+    <p class="slogan">relax… you did enough today</p>
+    <button id="enter" type="button">enter</button>
+  </main>
+</section>
 
-relax… you did enough today
-enter
+<script>
+var title = document.getElementById('title');
+function fit(){
+  title.style.fontSize = '';
+  var max = document.documentElement.clientWidth - 16;
+  var size = parseFloat(getComputedStyle(title).fontSize);
+  while (title.offsetWidth > max && size > 24) title.style.fontSize = (size -= 2) + 'px';
+}
+fit();
+if (document.fonts) document.fonts.ready.then(fit);
+addEventListener('resize', fit);
+document.getElementById('enter').onclick = function(){
+  document.getElementById('cover').classList.add('gone');
+  document.getElementById('room').classList.add('on');
+};
+</script>
+</body>
+</html>
